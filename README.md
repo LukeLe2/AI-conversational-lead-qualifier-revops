@@ -14,6 +14,7 @@
 
 ## Agent Prompt (Plain Text)
 Reply naturally to inbound CRM leads, confirm intent and timeline, and handle common objections. Never quote binding rates on your own. Once the lead is qualified or asks for the rate and next steps, flag the CRM thread for human takeover. Update these lines whenever new objections appear in incoming messages.
+<img width="2688" height="1512" alt="Gemini_Generated_Image (19)" src="https://github.com/user-attachments/assets/44716a19-5c4f-425c-9af6-78ae9417ebff" />
 
 ## Impact Measurement (`prompt_optimization_analysis.sql`)
 Tracks reply rates, rate-quote handoffs, and closes across `v1.0`, `v1.1`, and `v1.2` to confirm each wording adjustment lifts conversion.
