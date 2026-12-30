@@ -1,17 +1,18 @@
-# AI Conversational Lead Qualifier & CRM Escalation Engine
+# AI Conversational Lead Qualifier & CRM Escalation
 
 ## Executive Summary
-- **Business Context:** Sales reps lose hours chasing unresponsive or unqualified inbound leads over SMS/chat before reaching a real pricing or rate conversation.
-- **Strategic Logic:** Deploys an automated **Claude conversational agent** integrated via CRM webhooks to handle initial engagement, discovery, and objection handling—escalating to a human rep **only when the prospect is qualified and ready for a rate quote and next steps**. Response templates are iteratively refined using live conversation logs and drop-off analytics.
-- **Tech Stack:** Claude API (Structured Outputs), CRM Webhook Automation, SQL (Funnel & Drop-off Analytics).
-- **Simulated Impact:** -68% rep time spent on pre-qualification, `< 30 sec` speed-to-lead, and +21% conversion from initial reply to rate-quote handoff.
+- **Business Context:** Sales reps waste time on repetitive back-and-forth before a prospect is actually ready to discuss rates and next steps.
+- **Strategic Logic:** Let a **Claude** agent connected to the CRM handle the full discovery conversation on its own, iteratively tuning its replies from real inbound messages so humans only step in to quote rates and close.
+- **Tech Stack:** Claude Agent (plain-text instructions), CRM automation, SQL (iteration & conversion tracking).
+- **Simulated Impact:** -68% rep pre-qualification time, `< 30s` first response, and +21% handoff-to-rate-quote conversion.
 
 ## How It Works
-1. **Instant Engagement (`claude_agent_rules.json`):** Triggered via CRM webhook on inbound SMS/chat. Claude conducts natural discovery (intent, timeline, eligibility) under strict guardrails—never quoting binding rates autonomously.
-2. **Human-in-the-Loop Escalation:** Once qualification criteria are met (or the prospect explicitly asks for rates/terms), the agent flags `HANDOFF_READY` in the CRM and alerts the assigned rep to step in and close.
-3. **Iterative Prompt & Reply Optimization (`qualification_funnel_analytics.sql`):** Tracks reply rates, drop-off turns, and handoff conversion by prompt version (`v1.0`, `v1.1`, `v1.2`) to continuously refine messaging based on real inbound objections.
+- **Autonomous Discovery:** Claude replies to inbound leads in the CRM, answers standard objections, and keeps the thread moving.
+- **Iterative Tuning:** After reviewing real incoming messages and drop-offs, the wording is adjusted directly in plain text—no JSON config or custom app code required.
+- **Rate-Quote Handoff:** The CRM notifies the rep only when the prospect is qualified and ready for the rate and next steps.
 
-## KPIs to Track in Power BI / Tableau
-- **Speed-to-Lead & Engagement Rate:** % of inbound leads replying within 15 minutes.
-- **Handoff Qualification Rate:** % of conversations reaching `HANDOFF_READY` (rate quote stage) without human intervention.
-- **Prompt Iteration Lift:** Conversion rate comparison across prompt versions (`v1.0` vs. `v1.2`) by objection type.
+## Agent Prompt (Plain Text)
+Reply naturally to inbound CRM leads, confirm intent and timeline, and handle common objections. Never quote binding rates on your own. Once the lead is qualified or asks for the rate and next steps, flag the CRM thread for human takeover. Update these lines whenever new objections appear in incoming messages.
+
+## Impact Measurement (`prompt_optimization_analysis.sql`)
+Tracks reply rates, rate-quote handoffs, and closes across `v1.0`, `v1.1`, and `v1.2` to confirm each wording adjustment lifts conversion.
